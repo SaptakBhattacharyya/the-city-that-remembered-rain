@@ -6,35 +6,35 @@ const chapters = [
   {
     title: "The Silent City",
     subtitle: "A world without rain",
-    image: "/images/chapters/chapter-01.png",
+    image: "https://res.cloudinary.com/dcmio3bme/image/upload/v1796634804/mira-reference_q6o6xy.png",
     audio: "/audio/narration/chapter-01.mp3",
     text: "Thirty years had passed since the last rainfall. The rivers had forgotten their songs, the streets had forgotten their reflections, and the people had forgotten the feeling of rain. In this quiet city lived a girl named Mira, who carried a memory she could never quite remember.",
   },
   {
     title: "The First Drop",
     subtitle: "Something impossible",
-    image: "/images/chapters/chapter-02.png",
+    image: "https://res.cloudinary.com/dcmio3bme/image/upload/v1796634803/chapter-02_lmbqpl.png",
     audio: "/audio/narration/chapter-02.mp3",
     text: "One evening, something impossible happened. A single drop of rain touched her windowsill. It shimmered like a little star. And when Mira reached out to touch it, the world around her disappeared. Suddenly, she was somewhere else. Somewhere familiar. Somewhere she had forgotten.",
   },
   {
     title: "Forgotten Memories",
     subtitle: "A glimpse of the past",
-    image: "/images/chapters/chapter-03.png",
+    image: "https://res.cloudinary.com/dcmio3bme/image/upload/v1796634803/chapter-03_xsj0fc.png",
     audio: "/audio/narration/chapter-03.mp3",
     text: "A little girl ran through a garden, laughing beneath the rain. A woman followed, her laughter mixing with the sound of falling water. Mira knew that little girl. It was her. One by one, glowing drops appeared across the city, each carrying a piece of the life she had left behind.",
   },
   {
     title: "What Was Lost",
     subtitle: "The memory returns",
-    image: "/images/chapters/chapter-04.png",
+    image: "https://res.cloudinary.com/dcmio3bme/image/upload/v1796634803/chapter-04_p8shsk.png",
     audio: "/audio/narration/chapter-04.mp3",
     text: "The final drops led Mira to an abandoned railway station. Beneath a broken clock, she found an old photograph. A little girl stood beside a woman, smiling beneath a rainy sky. On its back were five words: Whenever it rains, remember me. And suddenly, Mira remembered everything.",
   },
   {
     title: "The Rain Returns",
     subtitle: "A new beginning",
-    image: "/images/chapters/chapter-05.png",
+    image: "https://res.cloudinary.com/dcmio3bme/image/upload/v1796634803/chapter-05_xzrf3j.png",
     audio: "/audio/narration/chapter-05.mp3",
     text: "She held the photograph close and let her tears fall. Then, something beautiful happened. One drop became a thousand. Rain returned to the city. People stepped outside, the fountains came alive, and Mira finally smiled. The city had never forgotten how to rain. It had only been waiting for someone to remember.",
   },
@@ -48,6 +48,13 @@ export default function Home() {
   const audioRef = useRef<HTMLAudioElement>(null);
 
   const chapter = chapters[current];
+
+useEffect(() => {
+  chapters.forEach((chapter) => {
+    const img = new Image();
+    img.src = chapter.image;
+  });
+}, []);
 
   // Play or pause narration
   function toggleAudio() {
