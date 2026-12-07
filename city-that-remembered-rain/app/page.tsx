@@ -108,7 +108,7 @@ export default function Home() {
         // INTRO SCREEN
 
         <section
-          className="flex min-h-screen flex-col justify-between bg-cover bg-center px-8 py-10 md:px-20 md:py-14"
+          className="flex h-screen flex-col justify-between overflow-hidden bg-cover bg-center px-8 py-10 md:px-20 md:py-14"
           style={{
             backgroundImage:
               "linear-gradient(to right, rgba(0,0,0,0.85), rgba(0,0,0,0.35)), url('/images/chapters/chapter-01.png')",
