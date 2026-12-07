@@ -41,6 +41,7 @@ The experience unfolds across five chapters:
 - Interactive chapter indicators.
 - Cinematic transitions between chapters.
 - Responsive user interface.
+- Optimized chapter images using Cloudinary.
 
 ## Tech Stack
 
@@ -50,6 +51,7 @@ The experience unfolds across five chapters:
 - Tailwind CSS
 - Generative AI artwork
 - MP3 audio narration
+- Cloudinary
 - Vercel
 
 ## Project Structure
@@ -76,7 +78,8 @@ city-that-remembered-rain/
 │   └── app/
 │       ├── page.tsx
 │       ├── globals.css
-│       └── layout.tsx
+│       ├── layout.tsx
+│       └── favicon.ico
 ├── package.json
 └── README.md
 ```
@@ -88,13 +91,13 @@ Follow these steps to run the project locally.
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/SaptakBhattacharyya/city-that-remembered-rain-using-next-js-.git
+git clone https://github.com/SaptakBhattacharyya/the-city-that-remembered-rain.git
 ```
 
 ### 2. Navigate to the Next.js project
 
 ```bash
-cd city-that-remembered-rain-using-next-js-/city-that-remembered-rain
+cd the-city-that-remembered-rain/city-that-remembered-rain
 ```
 
 ### 3. Install dependencies
@@ -125,7 +128,7 @@ https://city-that-remembered-rain.vercel.app/
 
 ## Repository
 
-GitHub: https://github.com/SaptakBhattacharyya/city-that-remembered-rain-using-next-js-
+GitHub: https://github.com/SaptakBhattacharyya/the-city-that-remembered-rain
 
 ## Author
 
@@ -136,4 +139,3 @@ Computer Science Engineering Student | Full Stack Developer
 GitHub: https://github.com/SaptakBhattacharyya
 
 ---
-
