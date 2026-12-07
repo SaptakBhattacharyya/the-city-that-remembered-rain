@@ -156,7 +156,8 @@ export default function Home() {
         // CHAPTER SCREEN
 
         <section
-          className="flex min-h-screen flex-col justify-between bg-cover bg-center px-8 py-8 md:px-16 md:py-10"
+  key={current}
+  className="chapter-screen flex min-h-screen flex-col justify-between bg-cover bg-center px-8 py-8 md:px-16 md:py-10"
           style={{
             backgroundImage:
               `linear-gradient(to right, rgba(0,0,0,0.95), rgba(0,0,0,0.45)), url('${chapter.image}')`,
@@ -178,7 +179,7 @@ export default function Home() {
             </span>
           </header>
 
-          <div className="max-w-2xl py-16">
+         <div className="chapter-content max-w-2xl py-16">
             <p className="mb-5 text-xs tracking-[0.4em] text-amber-200">
               {chapter.subtitle}
             </p>
