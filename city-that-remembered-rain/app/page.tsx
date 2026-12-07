@@ -46,7 +46,7 @@ export default function Home() {
   const [isPlaying, setIsPlaying] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement>(null);
-
+const shouldAutoPlayRef = useRef(false);
   const chapter = chapters[current];
 
 useEffect(() => {
@@ -57,33 +57,47 @@ useEffect(() => {
 }, []);
 
   // Play or pause narration
-  function toggleAudio() {
-    if (isPlaying) {
-      audioRef.current?.pause();
-      setIsPlaying(false);
-    } else {
+async function toggleAudio() {
+  const audio = audioRef.current;
+
+  if (!audio) return;
+
+  if (!audio.paused) {
+    audio.pause();
+    setIsPlaying(false);
+  } else {
+    try {
+      await audio.play();
       setIsPlaying(true);
+    } catch (error) {
+      console.error("Audio playback failed:", error);
+      setIsPlaying(false);
     }
   }
-
+}
   // Play audio when a chapter starts
-  useEffect(() => {
-    if (isPlaying && audioRef.current) {
-      audioRef.current.play().catch(() => {
+ useEffect(() => {
+  if (shouldAutoPlayRef.current && audioRef.current) {
+    shouldAutoPlayRef.current = false;
+
+    audioRef.current.play()
+      .then(() => setIsPlaying(true))
+      .catch((error) => {
+        console.error("Audio playback failed:", error);
         setIsPlaying(false);
       });
-    }
-  }, [current, isPlaying]);
+  }
+}, [current]);
 
   // Automatically open the next chapter when audio ends
-  function handleAudioEnd() {
-    if (current < chapters.length - 1) {
-      setCurrent(current + 1);
-      setIsPlaying(true);
-    } else {
-      setIsPlaying(false);
-    }
+ function handleAudioEnd() {
+  if (current < chapters.length - 1) {
+    shouldAutoPlayRef.current = true;
+    setCurrent(current + 1);
+  } else {
+    setIsPlaying(false);
   }
+}
 
   // Move to next chapter manually
   function nextChapter() {
